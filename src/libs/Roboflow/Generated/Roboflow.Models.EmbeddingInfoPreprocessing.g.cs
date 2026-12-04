@@ -4,9 +4,9 @@
 namespace Roboflow
 {
     /// <summary>
-    ///
+    /// Model preprocessing configuration and the request overrides that change these vectors: all of them for classifiers, auto-orient only for pretrained models and CLIP.
     /// </summary>
-    public sealed partial class MetricsMetricsGetResponse
+    public sealed partial class EmbeddingInfoPreprocessing
     {
 
         /// <summary>

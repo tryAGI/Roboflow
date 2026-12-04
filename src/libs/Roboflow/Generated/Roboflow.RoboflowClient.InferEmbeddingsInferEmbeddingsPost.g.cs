@@ -7,7 +7,7 @@ namespace Roboflow
     {
 
 
-        private static readonly global::Roboflow.EndPointSecurityRequirement s_MetricsMetricsGetSecurityRequirement0 =
+        private static readonly global::Roboflow.EndPointSecurityRequirement s_InferEmbeddingsInferEmbeddingsPostSecurityRequirement0 =
             new global::Roboflow.EndPointSecurityRequirement
             {
                 Authorizations = new global::Roboflow.EndPointAuthorizationRequirement[]
@@ -21,36 +21,53 @@ namespace Roboflow
                     },
                 },
             };
-        private static readonly global::Roboflow.EndPointSecurityRequirement[] s_MetricsMetricsGetSecurityRequirements =
+        private static readonly global::Roboflow.EndPointSecurityRequirement[] s_InferEmbeddingsInferEmbeddingsPostSecurityRequirements =
             new global::Roboflow.EndPointSecurityRequirement[]
-            {                s_MetricsMetricsGetSecurityRequirement0,
+            {                s_InferEmbeddingsInferEmbeddingsPostSecurityRequirement0,
             };
-        partial void PrepareMetricsMetricsGetArguments(
-            global::System.Net.Http.HttpClient httpClient);
-        partial void PrepareMetricsMetricsGetRequest(
+        partial void PrepareInferEmbeddingsInferEmbeddingsPostArguments(
             global::System.Net.Http.HttpClient httpClient,
-            global::System.Net.Http.HttpRequestMessage httpRequestMessage);
-        partial void ProcessMetricsMetricsGetResponse(
+            bool? countinference,
+            ref string? serviceSecret,
+            global::Roboflow.ImageEmbeddingRequest request);
+        partial void PrepareInferEmbeddingsInferEmbeddingsPostRequest(
+            global::System.Net.Http.HttpClient httpClient,
+            global::System.Net.Http.HttpRequestMessage httpRequestMessage,
+            bool? countinference,
+            string? serviceSecret,
+            global::Roboflow.ImageEmbeddingRequest request);
+        partial void ProcessInferEmbeddingsInferEmbeddingsPostResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
 
-        partial void ProcessMetricsMetricsGetResponseContent(
+        partial void ProcessInferEmbeddingsInferEmbeddingsPostResponseContent(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage,
             ref string content);
 
         /// <summary>
-        /// Metrics<br/>
-        /// Endpoint that serves Prometheus metrics.
+        /// Image embeddings<br/>
+        /// Extract raw features or logits from a ResNet, ConvNeXt, ViT or DINOv3 classification model, or raw features from a pretrained embedding model (CLIP, DINOv2, SigLIP2)
         /// </summary>
+        /// <param name="countinference"></param>
+        /// <param name="serviceSecret"></param>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Roboflow.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<string> MetricsMetricsGetAsync(
+        public async global::System.Threading.Tasks.Task<global::Roboflow.ImageEmbeddingResponse> InferEmbeddingsInferEmbeddingsPostAsync(
+
+            global::Roboflow.ImageEmbeddingRequest request,
+            bool? countinference = default,
+            string? serviceSecret = default,
             global::Roboflow.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            var __response = await MetricsMetricsGetAsResponseAsync(
+            var __response = await InferEmbeddingsInferEmbeddingsPostAsResponseAsync(
+
+                request: request,
+                countinference: countinference,
+                serviceSecret: serviceSecret,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -58,26 +75,38 @@ namespace Roboflow
             return __response.Body;
         }
         /// <summary>
-        /// Metrics<br/>
-        /// Endpoint that serves Prometheus metrics.
+        /// Image embeddings<br/>
+        /// Extract raw features or logits from a ResNet, ConvNeXt, ViT or DINOv3 classification model, or raw features from a pretrained embedding model (CLIP, DINOv2, SigLIP2)
         /// </summary>
+        /// <param name="countinference"></param>
+        /// <param name="serviceSecret"></param>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Roboflow.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Roboflow.AutoSDKHttpResponse<string>> MetricsMetricsGetAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::Roboflow.AutoSDKHttpResponse<global::Roboflow.ImageEmbeddingResponse>> InferEmbeddingsInferEmbeddingsPostAsResponseAsync(
+
+            global::Roboflow.ImageEmbeddingRequest request,
+            bool? countinference = default,
+            string? serviceSecret = default,
             global::Roboflow.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
+            request = request ?? throw new global::System.ArgumentNullException(nameof(request));
+
             PrepareArguments(
                 client: HttpClient);
-            PrepareMetricsMetricsGetArguments(
-                httpClient: HttpClient);
+            PrepareInferEmbeddingsInferEmbeddingsPostArguments(
+                httpClient: HttpClient,
+                countinference: countinference,
+                serviceSecret: ref serviceSecret,
+                request: request);
 
 
             var __authorizations = global::Roboflow.EndPointSecurityResolver.ResolveAuthorizations(
                 availableAuthorizations: Authorizations,
-                securityRequirements: s_MetricsMetricsGetSecurityRequirements,
-                operationName: "MetricsMetricsGetAsync");
+                securityRequirements: s_InferEmbeddingsInferEmbeddingsPostSecurityRequirements,
+                operationName: "InferEmbeddingsInferEmbeddingsPostAsync");
 
             using var __timeoutCancellationTokenSource = global::Roboflow.AutoSDKRequestOptionsSupport.CreateTimeoutCancellationTokenSource(
                 clientOptions: Options,
@@ -97,7 +126,7 @@ namespace Roboflow
             {
 
                             var __pathBuilder = new global::Roboflow.PathBuilder(
-                                path: "/metrics",
+                                path: "/infer/embeddings",
                                 baseUri: HttpClient.BaseAddress);
                             foreach (var __authorization in __authorizations)
                             {
@@ -107,18 +136,28 @@ namespace Roboflow
                                     __pathBuilder = __pathBuilder.AddRequiredParameter(__authorization.Name, __authorization.Value);
                                 }
                             }
+                            __pathBuilder
+                                .AddOptionalParameter("countinference", countinference?.ToString().ToLowerInvariant())
+                                .AddOptionalParameter("service_secret", serviceSecret)
+                                ;
                             var __path = __pathBuilder.ToString();
                 __path = global::Roboflow.AutoSDKRequestOptionsSupport.AppendQueryParameters(
                     path: __path,
                     clientParameters: Options.QueryParameters,
                     requestParameters: requestOptions?.QueryParameters);
                 var __httpRequest = new global::System.Net.Http.HttpRequestMessage(
-                    method: global::System.Net.Http.HttpMethod.Get,
+                    method: global::System.Net.Http.HttpMethod.Post,
                     requestUri: new global::System.Uri(__path, global::System.UriKind.RelativeOrAbsolute));
 #if NET6_0_OR_GREATER
                 __httpRequest.Version = global::System.Net.HttpVersion.Version11;
                 __httpRequest.VersionPolicy = global::System.Net.Http.HttpVersionPolicy.RequestVersionOrHigher;
 #endif
+                            var __httpRequestContentBody = request.ToJson(JsonSerializerContext);
+                            var __httpRequestContent = new global::System.Net.Http.StringContent(
+                                content: __httpRequestContentBody,
+                                encoding: global::System.Text.Encoding.UTF8,
+                                mediaType: "application/json");
+                            __httpRequest.Content = __httpRequestContent;
                 global::Roboflow.AutoSDKRequestOptionsSupport.ApplyHeaders(
                     request: __httpRequest,
                     clientHeaders: Options.Headers,
@@ -127,9 +166,12 @@ namespace Roboflow
                 PrepareRequest(
                     client: HttpClient,
                     request: __httpRequest);
-                PrepareMetricsMetricsGetRequest(
+                PrepareInferEmbeddingsInferEmbeddingsPostRequest(
                     httpClient: HttpClient,
-                    httpRequestMessage: __httpRequest);
+                    httpRequestMessage: __httpRequest,
+                    countinference: countinference,
+                    serviceSecret: serviceSecret,
+                    request: request);
 
                 return __httpRequest;
             }
@@ -146,10 +188,10 @@ namespace Roboflow
                     await global::Roboflow.AutoSDKRequestOptionsSupport.OnBeforeRequestAsync(
                             clientOptions: Options,
                             context: global::Roboflow.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "MetricsMetricsGet",
-                                methodName: "MetricsMetricsGetAsync",
-                                pathTemplate: "\"/metrics\"",
-                                httpMethod: "GET",
+                                operationId: "InferEmbeddingsInferEmbeddingsPost",
+                                methodName: "InferEmbeddingsInferEmbeddingsPostAsync",
+                                pathTemplate: "\"/infer/embeddings\"",
+                                httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: null,
@@ -180,10 +222,10 @@ namespace Roboflow
                         await global::Roboflow.AutoSDKRequestOptionsSupport.OnAfterErrorAsync(
                             clientOptions: Options,
                             context: global::Roboflow.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "MetricsMetricsGet",
-                                methodName: "MetricsMetricsGetAsync",
-                                pathTemplate: "\"/metrics\"",
-                                httpMethod: "GET",
+                                operationId: "InferEmbeddingsInferEmbeddingsPost",
+                                methodName: "InferEmbeddingsInferEmbeddingsPostAsync",
+                                pathTemplate: "\"/infer/embeddings\"",
+                                httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: null,
@@ -221,10 +263,10 @@ namespace Roboflow
                         await global::Roboflow.AutoSDKRequestOptionsSupport.OnAfterErrorAsync(
                             clientOptions: Options,
                             context: global::Roboflow.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "MetricsMetricsGet",
-                                methodName: "MetricsMetricsGetAsync",
-                                pathTemplate: "\"/metrics\"",
-                                httpMethod: "GET",
+                                operationId: "InferEmbeddingsInferEmbeddingsPost",
+                                methodName: "InferEmbeddingsInferEmbeddingsPostAsync",
+                                pathTemplate: "\"/infer/embeddings\"",
+                                httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: __response,
@@ -261,7 +303,7 @@ namespace Roboflow
                 ProcessResponse(
                     client: HttpClient,
                     response: __response);
-                ProcessMetricsMetricsGetResponse(
+                ProcessInferEmbeddingsInferEmbeddingsPostResponse(
                     httpClient: HttpClient,
                     httpResponseMessage: __response);
                 if (__response.IsSuccessStatusCode)
@@ -269,10 +311,10 @@ namespace Roboflow
                     await global::Roboflow.AutoSDKRequestOptionsSupport.OnAfterSuccessAsync(
                             clientOptions: Options,
                             context: global::Roboflow.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "MetricsMetricsGet",
-                                methodName: "MetricsMetricsGetAsync",
-                                pathTemplate: "\"/metrics\"",
-                                httpMethod: "GET",
+                                operationId: "InferEmbeddingsInferEmbeddingsPost",
+                                methodName: "InferEmbeddingsInferEmbeddingsPostAsync",
+                                pathTemplate: "\"/infer/embeddings\"",
+                                httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: __response,
@@ -291,10 +333,10 @@ namespace Roboflow
                     await global::Roboflow.AutoSDKRequestOptionsSupport.OnAfterErrorAsync(
                             clientOptions: Options,
                             context: global::Roboflow.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "MetricsMetricsGet",
-                                methodName: "MetricsMetricsGetAsync",
-                                pathTemplate: "\"/metrics\"",
-                                httpMethod: "GET",
+                                operationId: "InferEmbeddingsInferEmbeddingsPost",
+                                methodName: "InferEmbeddingsInferEmbeddingsPostAsync",
+                                pathTemplate: "\"/infer/embeddings\"",
+                                httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: __response,
@@ -308,6 +350,43 @@ namespace Roboflow
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
+                            // Validation Error
+                            if ((int)__response.StatusCode == 422)
+                            {
+                                string? __content_422 = null;
+                                global::System.Exception? __exception_422 = null;
+                                global::Roboflow.HTTPValidationError? __value_422 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::Roboflow.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::Roboflow.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_422 = __ex;
+                                }
+
+
+                                throw global::Roboflow.ApiException<global::Roboflow.HTTPValidationError>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_422,
+                                    responseBody: __content_422,
+                                    responseObject: __value_422,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
 
                             if (__effectiveReadResponseAsString)
                             {
@@ -321,7 +400,7 @@ namespace Roboflow
                                     client: HttpClient,
                                     response: __response,
                                     content: ref __content);
-                                ProcessMetricsMetricsGetResponseContent(
+                                ProcessInferEmbeddingsInferEmbeddingsPostResponseContent(
                                     httpClient: HttpClient,
                                     httpResponseMessage: __response,
                                     content: ref __content);
@@ -330,11 +409,13 @@ namespace Roboflow
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    return new global::Roboflow.AutoSDKHttpResponse<string>(
+                                    var __value = global::Roboflow.ImageEmbeddingResponse.FromJson(__content, JsonSerializerContext) ??
+                                        throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
+                                    return new global::Roboflow.AutoSDKHttpResponse<global::Roboflow.ImageEmbeddingResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Roboflow.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
-                                        body: __content);
+                                        body: __value);
                                 }
                                 catch (global::System.Exception __ex)
                                 {
@@ -354,17 +435,19 @@ namespace Roboflow
                                 try
                                 {
                                     __response.EnsureSuccessStatusCode();
-                                    var __content = await __response.Content.ReadAsStringAsync(
+                                    using var __content = await __response.Content.ReadAsStreamAsync(
                 #if NET5_0_OR_GREATER
                                         __effectiveCancellationToken
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    return new global::Roboflow.AutoSDKHttpResponse<string>(
+                                    var __value = await global::Roboflow.ImageEmbeddingResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                        throw new global::System.InvalidOperationException("Response deserialization failed.");
+                                    return new global::Roboflow.AutoSDKHttpResponse<global::Roboflow.ImageEmbeddingResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Roboflow.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
-                                        body: __content);
+                                        body: __value);
                                 }
                                 catch (global::System.Exception __ex)
                                 {
@@ -399,6 +482,108 @@ namespace Roboflow
             {
                 __httpRequest?.Dispose();
             }
+        }
+        /// <summary>
+        /// Image embeddings<br/>
+        /// Extract raw features or logits from a ResNet, ConvNeXt, ViT or DINOv3 classification model, or raw features from a pretrained embedding model (CLIP, DINOv2, SigLIP2)
+        /// </summary>
+        /// <param name="countinference"></param>
+        /// <param name="serviceSecret"></param>
+        /// <param name="id"></param>
+        /// <param name="apiKey">
+        /// Roboflow API Key that will be passed to the model during initialization for artifact retrieval
+        /// </param>
+        /// <param name="usageBillable">
+        /// Default Value: true
+        /// </param>
+        /// <param name="start"></param>
+        /// <param name="source"></param>
+        /// <param name="sourceInfo"></param>
+        /// <param name="streamPipelineContextId">
+        /// Internal stream-pipeline frame pairing id. Not part of the public API.
+        /// </param>
+        /// <param name="disableModelMonitoring">
+        /// If true, disables model monitoring for this request<br/>
+        /// Default Value: false
+        /// </param>
+        /// <param name="modelId">
+        /// Classification model ID, pretrained classifier alias, or pretrained embedding model ID such as `dinov2/small`
+        /// </param>
+        /// <param name="modelType">
+        /// Default Value: classification
+        /// </param>
+        /// <param name="image"></param>
+        /// <param name="disablePreprocAutoOrient">
+        /// If true, the auto orient preprocessing step is disabled for this call.<br/>
+        /// Default Value: false
+        /// </param>
+        /// <param name="disablePreprocContrast">
+        /// If true, the auto contrast preprocessing step is disabled for this call.<br/>
+        /// Default Value: false
+        /// </param>
+        /// <param name="disablePreprocGrayscale">
+        /// If true, the grayscale preprocessing step is disabled for this call.<br/>
+        /// Default Value: false
+        /// </param>
+        /// <param name="disablePreprocStaticCrop">
+        /// If true, the static crop preprocessing step is disabled for this call.<br/>
+        /// Default Value: false
+        /// </param>
+        /// <param name="outputType">
+        /// Feature Vector: input to a classifier's final linear layer, or the image embedding of a pretrained embedding model. Logits: a classifier's final layer output before Softmax or Sigmoid; pretrained embedding models have none.<br/>
+        /// Default Value: feature_vector
+        /// </param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::System.InvalidOperationException"></exception>
+        public async global::System.Threading.Tasks.Task<global::Roboflow.ImageEmbeddingResponse> InferEmbeddingsInferEmbeddingsPostAsync(
+            string id,
+            string modelId,
+            global::Roboflow.AnyOf<global::System.Collections.Generic.IList<global::Roboflow.InferenceRequestImage>, global::Roboflow.InferenceRequestImage> image,
+            bool? countinference = default,
+            string? serviceSecret = default,
+            string? apiKey = default,
+            bool? usageBillable = default,
+            double? start = default,
+            string? source = default,
+            string? sourceInfo = default,
+            string? streamPipelineContextId = default,
+            bool? disableModelMonitoring = default,
+            string? modelType = default,
+            bool? disablePreprocAutoOrient = default,
+            bool? disablePreprocContrast = default,
+            bool? disablePreprocGrayscale = default,
+            bool? disablePreprocStaticCrop = default,
+            global::Roboflow.ImageEmbeddingRequestOutputType? outputType = default,
+            global::Roboflow.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default)
+        {
+            var __request = new global::Roboflow.ImageEmbeddingRequest
+            {
+                Id = id,
+                ApiKey = apiKey,
+                UsageBillable = usageBillable,
+                Start = start,
+                Source = source,
+                SourceInfo = sourceInfo,
+                StreamPipelineContextId = streamPipelineContextId,
+                DisableModelMonitoring = disableModelMonitoring,
+                ModelId = modelId,
+                ModelType = modelType,
+                Image = image,
+                DisablePreprocAutoOrient = disablePreprocAutoOrient,
+                DisablePreprocContrast = disablePreprocContrast,
+                DisablePreprocGrayscale = disablePreprocGrayscale,
+                DisablePreprocStaticCrop = disablePreprocStaticCrop,
+                OutputType = outputType,
+            };
+
+            return await InferEmbeddingsInferEmbeddingsPostAsync(
+                countinference: countinference,
+                serviceSecret: serviceSecret,
+                request: __request,
+                requestOptions: requestOptions,
+                cancellationToken: cancellationToken).ConfigureAwait(false);
         }
     }
 }

@@ -29,13 +29,13 @@ namespace Roboflow
             global::System.Net.Http.HttpClient httpClient,
             bool? countinference,
             ref string? serviceSecret,
-            global::Roboflow.OwlV2InferenceRequest request);
+            global::Roboflow.AnyOf<global::Roboflow.OwlV2InferenceRequest, global::Roboflow.OwlV2TextInferenceRequest> request);
         partial void PrepareOwlv2InferOwlv2InferPostRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             bool? countinference,
             string? serviceSecret,
-            global::Roboflow.OwlV2InferenceRequest request);
+            global::Roboflow.AnyOf<global::Roboflow.OwlV2InferenceRequest, global::Roboflow.OwlV2TextInferenceRequest> request);
         partial void ProcessOwlv2InferOwlv2InferPostResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -46,8 +46,8 @@ namespace Roboflow
             ref string content);
 
         /// <summary>
-        /// Owlv2 image prompting<br/>
-        /// Run the google owlv2 model to few-shot object detect
+        /// OWLv2 object detection<br/>
+        /// Detect with text queries and a pretrained or uploaded OWLv2 model, or with visual examples and a core OWLv2 model.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -55,9 +55,9 @@ namespace Roboflow
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Roboflow.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Roboflow.ObjectDetectionInferenceResponse> Owlv2InferOwlv2InferPostAsync(
+        public async global::System.Threading.Tasks.Task<global::Roboflow.AnyOf<global::Roboflow.ObjectDetectionInferenceResponse, global::System.Collections.Generic.IList<global::Roboflow.ObjectDetectionInferenceResponse>>> Owlv2InferOwlv2InferPostAsync(
 
-            global::Roboflow.OwlV2InferenceRequest request,
+            global::Roboflow.AnyOf<global::Roboflow.OwlV2InferenceRequest, global::Roboflow.OwlV2TextInferenceRequest> request,
             bool? countinference = default,
             string? serviceSecret = default,
             global::Roboflow.AutoSDKRequestOptions? requestOptions = default,
@@ -75,8 +75,8 @@ namespace Roboflow
             return __response.Body;
         }
         /// <summary>
-        /// Owlv2 image prompting<br/>
-        /// Run the google owlv2 model to few-shot object detect
+        /// OWLv2 object detection<br/>
+        /// Detect with text queries and a pretrained or uploaded OWLv2 model, or with visual examples and a core OWLv2 model.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -84,16 +84,14 @@ namespace Roboflow
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Roboflow.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Roboflow.AutoSDKHttpResponse<global::Roboflow.ObjectDetectionInferenceResponse>> Owlv2InferOwlv2InferPostAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::Roboflow.AutoSDKHttpResponse<global::Roboflow.AnyOf<global::Roboflow.ObjectDetectionInferenceResponse, global::System.Collections.Generic.IList<global::Roboflow.ObjectDetectionInferenceResponse>>>> Owlv2InferOwlv2InferPostAsResponseAsync(
 
-            global::Roboflow.OwlV2InferenceRequest request,
+            global::Roboflow.AnyOf<global::Roboflow.OwlV2InferenceRequest, global::Roboflow.OwlV2TextInferenceRequest> request,
             bool? countinference = default,
             string? serviceSecret = default,
             global::Roboflow.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            request = request ?? throw new global::System.ArgumentNullException(nameof(request));
-
             PrepareArguments(
                 client: HttpClient);
             PrepareOwlv2InferOwlv2InferPostArguments(
@@ -409,9 +407,9 @@ namespace Roboflow
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::Roboflow.ObjectDetectionInferenceResponse.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::Roboflow.AnyOf<global::Roboflow.ObjectDetectionInferenceResponse, global::System.Collections.Generic.IList<global::Roboflow.ObjectDetectionInferenceResponse>>.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::Roboflow.AutoSDKHttpResponse<global::Roboflow.ObjectDetectionInferenceResponse>(
+                                    return new global::Roboflow.AutoSDKHttpResponse<global::Roboflow.AnyOf<global::Roboflow.ObjectDetectionInferenceResponse, global::System.Collections.Generic.IList<global::Roboflow.ObjectDetectionInferenceResponse>>>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Roboflow.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -441,9 +439,9 @@ namespace Roboflow
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::Roboflow.ObjectDetectionInferenceResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::Roboflow.AnyOf<global::Roboflow.ObjectDetectionInferenceResponse, global::System.Collections.Generic.IList<global::Roboflow.ObjectDetectionInferenceResponse>>.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::Roboflow.AutoSDKHttpResponse<global::Roboflow.ObjectDetectionInferenceResponse>(
+                                    return new global::Roboflow.AutoSDKHttpResponse<global::Roboflow.AnyOf<global::Roboflow.ObjectDetectionInferenceResponse, global::System.Collections.Generic.IList<global::Roboflow.ObjectDetectionInferenceResponse>>>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Roboflow.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -484,100 +482,22 @@ namespace Roboflow
             }
         }
         /// <summary>
-        /// Owlv2 image prompting<br/>
-        /// Run the google owlv2 model to few-shot object detect
+        /// OWLv2 object detection<br/>
+        /// Detect with text queries and a pretrained or uploaded OWLv2 model, or with visual examples and a core OWLv2 model.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
-        /// <param name="id"></param>
-        /// <param name="apiKey">
-        /// Roboflow API Key that will be passed to the model during initialization for artifact retrieval
-        /// </param>
-        /// <param name="usageBillable">
-        /// Default Value: true
-        /// </param>
-        /// <param name="start"></param>
-        /// <param name="source"></param>
-        /// <param name="sourceInfo"></param>
-        /// <param name="streamPipelineContextId">
-        /// Internal stream-pipeline frame pairing id. Not part of the public API.
-        /// </param>
-        /// <param name="disableModelMonitoring">
-        /// If true, disables model monitoring for this request<br/>
-        /// Default Value: false
-        /// </param>
-        /// <param name="owlv2VersionId">
-        /// The version ID of owlv2 to be used for this request.<br/>
-        /// Default Value: owlv2-large-patch14-ensemble
-        /// </param>
-        /// <param name="modelId">
-        /// Model id to be used in the request.
-        /// </param>
-        /// <param name="image">
-        /// Images to run the model on
-        /// </param>
-        /// <param name="trainingData">
-        /// Training images for the owlvit model to learn form
-        /// </param>
-        /// <param name="confidence">
-        /// Default confidence threshold for owlvit predictions. Needs to be much higher than you're used to, probably 0.99 - 0.9999<br/>
-        /// Default Value: 0.99F
-        /// </param>
-        /// <param name="visualizePredictions">
-        /// If true, the predictions will be drawn on the original image and returned as a base64 string<br/>
-        /// Default Value: false
-        /// </param>
-        /// <param name="visualizationLabels">
-        /// If true, labels will be rendered on prediction visualizations<br/>
-        /// Default Value: false
-        /// </param>
-        /// <param name="visualizationStrokeWidth">
-        /// The stroke width used when visualizing predictions<br/>
-        /// Default Value: 1
-        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Roboflow.ObjectDetectionInferenceResponse> Owlv2InferOwlv2InferPostAsync(
-            string id,
-            global::Roboflow.AnyOf<global::System.Collections.Generic.IList<global::Roboflow.InferenceRequestImage>, global::Roboflow.InferenceRequestImage> image,
-            global::System.Collections.Generic.IList<global::Roboflow.TrainingImage> trainingData,
+        public async global::System.Threading.Tasks.Task<global::Roboflow.AnyOf<global::Roboflow.ObjectDetectionInferenceResponse, global::System.Collections.Generic.IList<global::Roboflow.ObjectDetectionInferenceResponse>>> Owlv2InferOwlv2InferPostAsync(
             bool? countinference = default,
             string? serviceSecret = default,
-            string? apiKey = default,
-            bool? usageBillable = default,
-            double? start = default,
-            string? source = default,
-            string? sourceInfo = default,
-            string? streamPipelineContextId = default,
-            bool? disableModelMonitoring = default,
-            string? owlv2VersionId = default,
-            string? modelId = default,
-            double? confidence = default,
-            bool? visualizePredictions = default,
-            bool? visualizationLabels = default,
-            int? visualizationStrokeWidth = default,
             global::Roboflow.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            var __request = new global::Roboflow.OwlV2InferenceRequest
+            var __request = new global::Roboflow.AnyOf<global::Roboflow.OwlV2InferenceRequest, global::Roboflow.OwlV2TextInferenceRequest>
             {
-                Id = id,
-                ApiKey = apiKey,
-                UsageBillable = usageBillable,
-                Start = start,
-                Source = source,
-                SourceInfo = sourceInfo,
-                StreamPipelineContextId = streamPipelineContextId,
-                DisableModelMonitoring = disableModelMonitoring,
-                Owlv2VersionId = owlv2VersionId,
-                ModelId = modelId,
-                Image = image,
-                TrainingData = trainingData,
-                Confidence = confidence,
-                VisualizePredictions = visualizePredictions,
-                VisualizationLabels = visualizationLabels,
-                VisualizationStrokeWidth = visualizationStrokeWidth,
             };
 
             return await Owlv2InferOwlv2InferPostAsync(

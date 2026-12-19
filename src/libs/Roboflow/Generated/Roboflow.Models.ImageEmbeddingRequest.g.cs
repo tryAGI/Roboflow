@@ -60,7 +60,7 @@ namespace Roboflow
         public bool? DisableModelMonitoring { get; set; }
 
         /// <summary>
-        /// Classification model ID, pretrained classifier alias, or pretrained embedding model ID such as `dinov2/small`
+        /// Classification model ID, pretrained classifier alias, or pretrained embedding model ID such as `dinov3/vits16`
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("model_id")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -127,7 +127,7 @@ namespace Roboflow
         /// </summary>
         /// <param name="id"></param>
         /// <param name="modelId">
-        /// Classification model ID, pretrained classifier alias, or pretrained embedding model ID such as `dinov2/small`
+        /// Classification model ID, pretrained classifier alias, or pretrained embedding model ID such as `dinov3/vits16`
         /// </param>
         /// <param name="image"></param>
         /// <param name="apiKey">

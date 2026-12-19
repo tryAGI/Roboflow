@@ -40,10 +40,7 @@ namespace Roboflow
             ref string content);
 
         /// <summary>
-        /// Healthz<br/>
-        /// Health endpoint for Kubernetes liveness probe.<br/>
-        /// Verifies CUDA context health when running on GPU. Returns 503 if<br/>
-        /// CUDA is corrupted (unrecoverable - requires process restart).
+        /// Healthz
         /// </summary>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -60,10 +57,7 @@ namespace Roboflow
             return __response.Body;
         }
         /// <summary>
-        /// Healthz<br/>
-        /// Health endpoint for Kubernetes liveness probe.<br/>
-        /// Verifies CUDA context health when running on GPU. Returns 503 if<br/>
-        /// CUDA is corrupted (unrecoverable - requires process restart).
+        /// Healthz
         /// </summary>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>

@@ -47,7 +47,7 @@ namespace Roboflow
 
         /// <summary>
         /// SAM Image Segmentation<br/>
-        /// Run the Meta AI Segmant Anything Model to generate segmenations for image data.
+        /// Run the Meta AI Segment Anything Model to generate segmentations for image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -76,7 +76,7 @@ namespace Roboflow
         }
         /// <summary>
         /// SAM Image Segmentation<br/>
-        /// Run the Meta AI Segmant Anything Model to generate segmenations for image data.
+        /// Run the Meta AI Segment Anything Model to generate segmentations for image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -485,7 +485,7 @@ namespace Roboflow
         }
         /// <summary>
         /// SAM Image Segmentation<br/>
-        /// Run the Meta AI Segmant Anything Model to generate segmenations for image data.
+        /// Run the Meta AI Segment Anything Model to generate segmentations for image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>

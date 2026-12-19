@@ -6,7 +6,7 @@ namespace Roboflow
     {
         /// <summary>
         /// Image embeddings<br/>
-        /// Extract raw features or logits from a ResNet, ConvNeXt, ViT or DINOv3 classification model, or raw features from a pretrained embedding model (CLIP, DINOv2, SigLIP2)
+        /// Extract raw features or logits from a ResNet, ConvNeXt, ViT or DINOv3 classification model, or raw features from a pretrained embedding model (CLIP, DINOv2, DINOv3, SigLIP2)
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -23,7 +23,7 @@ namespace Roboflow
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Image embeddings<br/>
-        /// Extract raw features or logits from a ResNet, ConvNeXt, ViT or DINOv3 classification model, or raw features from a pretrained embedding model (CLIP, DINOv2, SigLIP2)
+        /// Extract raw features or logits from a ResNet, ConvNeXt, ViT or DINOv3 classification model, or raw features from a pretrained embedding model (CLIP, DINOv2, DINOv3, SigLIP2)
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -40,7 +40,7 @@ namespace Roboflow
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Image embeddings<br/>
-        /// Extract raw features or logits from a ResNet, ConvNeXt, ViT or DINOv3 classification model, or raw features from a pretrained embedding model (CLIP, DINOv2, SigLIP2)
+        /// Extract raw features or logits from a ResNet, ConvNeXt, ViT or DINOv3 classification model, or raw features from a pretrained embedding model (CLIP, DINOv2, DINOv3, SigLIP2)
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -62,7 +62,7 @@ namespace Roboflow
         /// Default Value: false
         /// </param>
         /// <param name="modelId">
-        /// Classification model ID, pretrained classifier alias, or pretrained embedding model ID such as `dinov2/small`
+        /// Classification model ID, pretrained classifier alias, or pretrained embedding model ID such as `dinov3/vits16`
         /// </param>
         /// <param name="modelType">
         /// Default Value: classification

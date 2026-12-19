@@ -51,7 +51,9 @@ namespace Roboflow
         /// Depth Estimation with model ID in path<br/>
         /// Run depth estimation. Model ID is specified in the URL path and can contain slashes.
         /// </summary>
-        /// <param name="modelId"></param>
+        /// <param name="modelId">
+        /// Identifier of the model to run
+        /// </param>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
         /// <param name="request"></param>
@@ -83,7 +85,9 @@ namespace Roboflow
         /// Depth Estimation with model ID in path<br/>
         /// Run depth estimation. Model ID is specified in the URL path and can contain slashes.
         /// </summary>
-        /// <param name="modelId"></param>
+        /// <param name="modelId">
+        /// Identifier of the model to run
+        /// </param>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
         /// <param name="request"></param>
@@ -496,7 +500,9 @@ namespace Roboflow
         /// Depth Estimation with model ID in path<br/>
         /// Run depth estimation. Model ID is specified in the URL path and can contain slashes.
         /// </summary>
-        /// <param name="modelId"></param>
+        /// <param name="modelId">
+        /// Identifier of the model to run
+        /// </param>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
         /// <param name="id"></param>

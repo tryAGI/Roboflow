@@ -46,8 +46,8 @@ namespace Roboflow
             ref string content);
 
         /// <summary>
-        /// Seg preview Image Embeddings<br/>
-        /// Run the  Model to embed image data.
+        /// SAM3 Image Embeddings<br/>
+        /// Run the SAM3 interactive model to embed image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -75,8 +75,8 @@ namespace Roboflow
             return __response.Body;
         }
         /// <summary>
-        /// Seg preview Image Embeddings<br/>
-        /// Run the  Model to embed image data.
+        /// SAM3 Image Embeddings<br/>
+        /// Run the SAM3 interactive model to embed image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -484,8 +484,8 @@ namespace Roboflow
             }
         }
         /// <summary>
-        /// Seg preview Image Embeddings<br/>
-        /// Run the  Model to embed image data.
+        /// SAM3 Image Embeddings<br/>
+        /// Run the SAM3 interactive model to embed image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>

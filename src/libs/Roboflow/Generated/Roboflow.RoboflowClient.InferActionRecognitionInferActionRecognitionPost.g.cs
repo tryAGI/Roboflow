@@ -55,7 +55,7 @@ namespace Roboflow
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Roboflow.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Roboflow.ActionRecognitionInferenceResponse> InferActionRecognitionInferActionRecognitionPostAsync(
+        public async global::System.Threading.Tasks.Task<global::Roboflow.AnyOf<global::Roboflow.ActionRecognitionInferenceResponse, global::Roboflow.StubResponse>> InferActionRecognitionInferActionRecognitionPostAsync(
 
             global::Roboflow.ActionRecognitionInferenceRequest request,
             bool? countinference = default,
@@ -84,7 +84,7 @@ namespace Roboflow
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Roboflow.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Roboflow.AutoSDKHttpResponse<global::Roboflow.ActionRecognitionInferenceResponse>> InferActionRecognitionInferActionRecognitionPostAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::Roboflow.AutoSDKHttpResponse<global::Roboflow.AnyOf<global::Roboflow.ActionRecognitionInferenceResponse, global::Roboflow.StubResponse>>> InferActionRecognitionInferActionRecognitionPostAsResponseAsync(
 
             global::Roboflow.ActionRecognitionInferenceRequest request,
             bool? countinference = default,
@@ -409,9 +409,9 @@ namespace Roboflow
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::Roboflow.ActionRecognitionInferenceResponse.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::Roboflow.AnyOf<global::Roboflow.ActionRecognitionInferenceResponse, global::Roboflow.StubResponse>.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::Roboflow.AutoSDKHttpResponse<global::Roboflow.ActionRecognitionInferenceResponse>(
+                                    return new global::Roboflow.AutoSDKHttpResponse<global::Roboflow.AnyOf<global::Roboflow.ActionRecognitionInferenceResponse, global::Roboflow.StubResponse>>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Roboflow.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -441,9 +441,9 @@ namespace Roboflow
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::Roboflow.ActionRecognitionInferenceResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::Roboflow.AnyOf<global::Roboflow.ActionRecognitionInferenceResponse, global::Roboflow.StubResponse>.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::Roboflow.AutoSDKHttpResponse<global::Roboflow.ActionRecognitionInferenceResponse>(
+                                    return new global::Roboflow.AutoSDKHttpResponse<global::Roboflow.AnyOf<global::Roboflow.ActionRecognitionInferenceResponse, global::Roboflow.StubResponse>>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Roboflow.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -519,7 +519,7 @@ namespace Roboflow
         ///     value (Optional[Any]): Video data corresponding to the video type.
         /// </param>
         /// <param name="confidence">
-        /// Candidate threshold before merging. "best" uses model-eval thresholds, "default" or absent uses the model built-in, or pass a float.
+        /// Confidence threshold for scored spans before merging. Pass a number from 0 to 1, "best" for model-evaluation thresholds, or "default" for the model's built-in threshold.
         /// </param>
         /// <param name="includeCandidates">
         /// Return unmerged scored candidates for threshold evaluation<br/>
@@ -531,7 +531,7 @@ namespace Roboflow
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Roboflow.ActionRecognitionInferenceResponse> InferActionRecognitionInferActionRecognitionPostAsync(
+        public async global::System.Threading.Tasks.Task<global::Roboflow.AnyOf<global::Roboflow.ActionRecognitionInferenceResponse, global::Roboflow.StubResponse>> InferActionRecognitionInferActionRecognitionPostAsync(
             string id,
             string modelId,
             global::Roboflow.InferenceRequestVideo video,

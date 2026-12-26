@@ -8,6 +8,9 @@ namespace Roboflow
     /// Attributes:<br/>
     ///     model_id (str): The model to classify with.<br/>
     ///     video (InferenceRequestVideo): The clip to classify.<br/>
+    ///     confidence: Threshold for scored predictions before merging windows.<br/>
+    ///     include_candidates (bool): Return the unmerged scored candidates the<br/>
+    ///         threshold was applied to.<br/>
     ///     class_filter (Optional[List[str]]): The subset of a fine-tuned<br/>
     ///         model's classes to report. A zero-shot model answers in its own<br/>
     ///         words and ignores this.
@@ -85,7 +88,7 @@ namespace Roboflow
         public required global::Roboflow.InferenceRequestVideo Video { get; set; }
 
         /// <summary>
-        /// Candidate threshold before merging. "best" uses model-eval thresholds, "default" or absent uses the model built-in, or pass a float.
+        /// Confidence threshold for scored spans before merging. Pass a number from 0 to 1, "best" for model-evaluation thresholds, or "default" for the model's built-in threshold.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("confidence")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Roboflow.JsonConverters.AnyOfJsonConverter<double?, global::Roboflow.ActionRecognitionInferenceRequestConfidence?>))]
@@ -143,7 +146,7 @@ namespace Roboflow
         /// Default Value: false
         /// </param>
         /// <param name="confidence">
-        /// Candidate threshold before merging. "best" uses model-eval thresholds, "default" or absent uses the model built-in, or pass a float.
+        /// Confidence threshold for scored spans before merging. Pass a number from 0 to 1, "best" for model-evaluation thresholds, or "default" for the model's built-in threshold.
         /// </param>
         /// <param name="includeCandidates">
         /// Return unmerged scored candidates for threshold evaluation<br/>

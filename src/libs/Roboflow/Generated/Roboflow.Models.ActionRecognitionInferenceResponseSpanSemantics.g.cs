@@ -4,6 +4,7 @@
 namespace Roboflow
 {
     /// <summary>
+    /// Whether the timeline holds separate instances or one union of ranges per class<br/>
     /// Default Value: instances
     /// </summary>
     public enum ActionRecognitionInferenceResponseSpanSemantics

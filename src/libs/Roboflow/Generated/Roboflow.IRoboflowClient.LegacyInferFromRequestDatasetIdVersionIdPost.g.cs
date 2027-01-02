@@ -5,16 +5,7 @@ namespace Roboflow
     public partial interface IRoboflowClient
     {
         /// <summary>
-        /// Legacy Infer From Request<br/>
-        /// Legacy inference endpoint for object detection, instance segmentation, and classification.<br/>
-        /// Args:<br/>
-        ///     background_tasks: (BackgroundTasks) pool of fastapi background tasks<br/>
-        ///     dataset_id (str): ID of a Roboflow dataset corresponding to the model to use for inference OR workspace ID<br/>
-        ///     version_id (str): ID of a Roboflow dataset version corresponding to the model to use for inference OR model ID<br/>
-        ///     api_key (Optional[str], default None): Roboflow API Key passed to the model during initialization for artifact retrieval.<br/>
-        ///     # Other parameters described in the function signature...<br/>
-        /// Returns:<br/>
-        ///     Union[InstanceSegmentationInferenceResponse, KeypointsDetectionInferenceRequest, ObjectDetectionInferenceResponse, ClassificationInferenceResponse, MultiLabelClassificationInferenceResponse, SemanticSegmentationInferenceResponse, Any]: The response containing the inference results.
+        /// Legacy Infer From Request
         /// </summary>
         /// <param name="datasetId">
         /// ID of a Roboflow dataset corresponding to the model to use for inference OR workspace ID
@@ -27,8 +18,7 @@ namespace Roboflow
         /// Default Value: 0.4F
         /// </param>
         /// <param name="keypointConfidence">
-        /// The confidence threshold used to filter out keypoints that are not visible based on model confidence<br/>
-        /// Default Value: 0F
+        /// The confidence threshold used to filter out keypoints that are not visible based on model confidence
         /// </param>
         /// <param name="format">
         /// One of 'json' or 'image'. If 'json' prediction data is return as a JSON string. If 'image' prediction data is visualized and overlayed on the original input image.<br/>
@@ -42,10 +32,10 @@ namespace Roboflow
         /// Default Value: base64
         /// </param>
         /// <param name="classFilter">
-        /// Action recognition only: comma separated classes. The subset of a fine-tuned model's classes to report. A zero-shot model answers in its own words and ignores it.
+        /// Action recognition only: comma separated classes. The subset of a fine-tuned model's classes to report.
         /// </param>
         /// <param name="includeCandidates">
-        /// Action recognition: return raw scored candidates<br/>
+        /// Action recognition only: return raw scored candidates<br/>
         /// Default Value: false
         /// </param>
         /// <param name="labels">
@@ -53,11 +43,11 @@ namespace Roboflow
         /// Default Value: false
         /// </param>
         /// <param name="maskDecodeMode">
-        /// One of 'accurate' or 'fast'. If 'accurate' the mask will be decoded using the original image size. If 'fast' the mask will be decoded using the original mask size. 'accurate' is slower but more accurate.<br/>
+        /// One of 'accurate' or 'fast'. If 'accurate' the mask will be decoded using the original image size.<br/>
         /// Default Value: accurate
         /// </param>
         /// <param name="allowReducedMaskResolution">
-        /// Opt into mask_decode_mode and tradeoff_factor on inference_models. Otherwise masks stay at image resolution. Legacy backend decoding is unchanged.<br/>
+        /// Opt into mask_decode_mode and tradeoff_factor. Otherwise masks stay at image resolution.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="tradeoffFactor">
@@ -65,7 +55,7 @@ namespace Roboflow
         /// Default Value: 0F
         /// </param>
         /// <param name="maxDetections">
-        /// The maximum number of detections to return. This is used to limit the number of predictions returned by the model. The model may return more predictions than this number, but only the top `max_detections` predictions will be returned.<br/>
+        /// The maximum number of detections to return.<br/>
         /// Default Value: 300
         /// </param>
         /// <param name="overlap">
@@ -93,14 +83,14 @@ namespace Roboflow
         /// Default Value: false
         /// </param>
         /// <param name="disableActiveLearning">
-        /// If true, the predictions will be prevented from registration by Active Learning (if the functionality is enabled)<br/>
+        /// If true, the predictions will be prevented from registration by Active Learning<br/>
         /// Default Value: false
         /// </param>
         /// <param name="activeLearningTargetDataset">
         /// Parameter to be used when Active Learning data registration should happen against different dataset than the one pointed by model_id
         /// </param>
         /// <param name="includeAnomalyMap">
-        /// Anomaly detection only: include the raw anomaly heatmap at the network input resolution<br/>
+        /// Anomaly detection only: include the raw anomaly heatmap in original image coordinates<br/>
         /// Default Value: false
         /// </param>
         /// <param name="source">
@@ -112,13 +102,13 @@ namespace Roboflow
         /// Default Value: external
         /// </param>
         /// <param name="responseMaskFormat">
-        /// The format of the prediction mask - polygon (default) or rle - applicable for instance segmentation models.<br/>
+        /// The format of the prediction mask - polygon (default) or rle<br/>
         /// Default Value: polygon
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Roboflow.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::Roboflow.AnyOf<global::Roboflow.InstanceSegmentationInferenceResponse, global::Roboflow.KeypointsDetectionInferenceResponse, global::Roboflow.ObjectDetectionInferenceResponse, global::Roboflow.AnomalyDetectionResponse, global::Roboflow.ClassificationInferenceResponse, global::Roboflow.MultiLabelClassificationInferenceResponse, global::Roboflow.SemanticSegmentationInferenceResponse, global::Roboflow.StubResponse, object>> LegacyInferFromRequestDatasetIdVersionIdPostAsync(
+        global::System.Threading.Tasks.Task<string> LegacyInferFromRequestDatasetIdVersionIdPostAsync(
             string datasetId,
             string versionId,
             global::Roboflow.AnyOf<double?, global::Roboflow.LegacyInferFromRequestDatasetIdVersionIdPostConfidence2?>? confidence = default,
@@ -148,16 +138,7 @@ namespace Roboflow
             global::Roboflow.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Legacy Infer From Request<br/>
-        /// Legacy inference endpoint for object detection, instance segmentation, and classification.<br/>
-        /// Args:<br/>
-        ///     background_tasks: (BackgroundTasks) pool of fastapi background tasks<br/>
-        ///     dataset_id (str): ID of a Roboflow dataset corresponding to the model to use for inference OR workspace ID<br/>
-        ///     version_id (str): ID of a Roboflow dataset version corresponding to the model to use for inference OR model ID<br/>
-        ///     api_key (Optional[str], default None): Roboflow API Key passed to the model during initialization for artifact retrieval.<br/>
-        ///     # Other parameters described in the function signature...<br/>
-        /// Returns:<br/>
-        ///     Union[InstanceSegmentationInferenceResponse, KeypointsDetectionInferenceRequest, ObjectDetectionInferenceResponse, ClassificationInferenceResponse, MultiLabelClassificationInferenceResponse, SemanticSegmentationInferenceResponse, Any]: The response containing the inference results.
+        /// Legacy Infer From Request
         /// </summary>
         /// <param name="datasetId">
         /// ID of a Roboflow dataset corresponding to the model to use for inference OR workspace ID
@@ -170,8 +151,7 @@ namespace Roboflow
         /// Default Value: 0.4F
         /// </param>
         /// <param name="keypointConfidence">
-        /// The confidence threshold used to filter out keypoints that are not visible based on model confidence<br/>
-        /// Default Value: 0F
+        /// The confidence threshold used to filter out keypoints that are not visible based on model confidence
         /// </param>
         /// <param name="format">
         /// One of 'json' or 'image'. If 'json' prediction data is return as a JSON string. If 'image' prediction data is visualized and overlayed on the original input image.<br/>
@@ -185,10 +165,10 @@ namespace Roboflow
         /// Default Value: base64
         /// </param>
         /// <param name="classFilter">
-        /// Action recognition only: comma separated classes. The subset of a fine-tuned model's classes to report. A zero-shot model answers in its own words and ignores it.
+        /// Action recognition only: comma separated classes. The subset of a fine-tuned model's classes to report.
         /// </param>
         /// <param name="includeCandidates">
-        /// Action recognition: return raw scored candidates<br/>
+        /// Action recognition only: return raw scored candidates<br/>
         /// Default Value: false
         /// </param>
         /// <param name="labels">
@@ -196,11 +176,11 @@ namespace Roboflow
         /// Default Value: false
         /// </param>
         /// <param name="maskDecodeMode">
-        /// One of 'accurate' or 'fast'. If 'accurate' the mask will be decoded using the original image size. If 'fast' the mask will be decoded using the original mask size. 'accurate' is slower but more accurate.<br/>
+        /// One of 'accurate' or 'fast'. If 'accurate' the mask will be decoded using the original image size.<br/>
         /// Default Value: accurate
         /// </param>
         /// <param name="allowReducedMaskResolution">
-        /// Opt into mask_decode_mode and tradeoff_factor on inference_models. Otherwise masks stay at image resolution. Legacy backend decoding is unchanged.<br/>
+        /// Opt into mask_decode_mode and tradeoff_factor. Otherwise masks stay at image resolution.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="tradeoffFactor">
@@ -208,7 +188,7 @@ namespace Roboflow
         /// Default Value: 0F
         /// </param>
         /// <param name="maxDetections">
-        /// The maximum number of detections to return. This is used to limit the number of predictions returned by the model. The model may return more predictions than this number, but only the top `max_detections` predictions will be returned.<br/>
+        /// The maximum number of detections to return.<br/>
         /// Default Value: 300
         /// </param>
         /// <param name="overlap">
@@ -236,14 +216,14 @@ namespace Roboflow
         /// Default Value: false
         /// </param>
         /// <param name="disableActiveLearning">
-        /// If true, the predictions will be prevented from registration by Active Learning (if the functionality is enabled)<br/>
+        /// If true, the predictions will be prevented from registration by Active Learning<br/>
         /// Default Value: false
         /// </param>
         /// <param name="activeLearningTargetDataset">
         /// Parameter to be used when Active Learning data registration should happen against different dataset than the one pointed by model_id
         /// </param>
         /// <param name="includeAnomalyMap">
-        /// Anomaly detection only: include the raw anomaly heatmap at the network input resolution<br/>
+        /// Anomaly detection only: include the raw anomaly heatmap in original image coordinates<br/>
         /// Default Value: false
         /// </param>
         /// <param name="source">
@@ -255,13 +235,13 @@ namespace Roboflow
         /// Default Value: external
         /// </param>
         /// <param name="responseMaskFormat">
-        /// The format of the prediction mask - polygon (default) or rle - applicable for instance segmentation models.<br/>
+        /// The format of the prediction mask - polygon (default) or rle<br/>
         /// Default Value: polygon
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Roboflow.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::Roboflow.AutoSDKHttpResponse<global::Roboflow.AnyOf<global::Roboflow.InstanceSegmentationInferenceResponse, global::Roboflow.KeypointsDetectionInferenceResponse, global::Roboflow.ObjectDetectionInferenceResponse, global::Roboflow.AnomalyDetectionResponse, global::Roboflow.ClassificationInferenceResponse, global::Roboflow.MultiLabelClassificationInferenceResponse, global::Roboflow.SemanticSegmentationInferenceResponse, global::Roboflow.StubResponse, object>>> LegacyInferFromRequestDatasetIdVersionIdPostAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::Roboflow.AutoSDKHttpResponse<string>> LegacyInferFromRequestDatasetIdVersionIdPostAsResponseAsync(
             string datasetId,
             string versionId,
             global::Roboflow.AnyOf<double?, global::Roboflow.LegacyInferFromRequestDatasetIdVersionIdPostConfidence2?>? confidence = default,

@@ -6,7 +6,17 @@ namespace Roboflow
     /// <summary>
     /// Classified ranges covering one clip.<br/>
     /// Frame indices count from the first frame of the submitted clip, so a<br/>
-    /// caller converts them to seconds with ``source_fps``.
+    /// caller converts them to seconds with ``source_fps``.<br/>
+    /// Attributes:<br/>
+    ///     timeline (List[ActionRecognitionPrediction]): Classified frame ranges,<br/>
+    ///         which can overlap.<br/>
+    ///     source_fps (float): Frames per second of the clip.<br/>
+    ///     frame_count (int): Frames the clip holds.<br/>
+    ///     windows_classified (int): Model calls the clip was cut into.<br/>
+    ///     span_semantics (Literal["instances", "class_union"]): Whether the<br/>
+    ///         timeline holds separate instances or one union of ranges per class.<br/>
+    ///     candidates (Optional[List[ActionRecognitionPrediction]]): Unmerged<br/>
+    ///         scored candidates, present when the request asked for them.
     /// </summary>
     public sealed partial class ActionRecognitionInferenceResponse
     {
@@ -63,6 +73,7 @@ namespace Roboflow
         public required int WindowsClassified { get; set; }
 
         /// <summary>
+        /// Whether the timeline holds separate instances or one union of ranges per class<br/>
         /// Default Value: instances
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("span_semantics")]
@@ -70,19 +81,7 @@ namespace Roboflow
         public global::Roboflow.ActionRecognitionInferenceResponseSpanSemantics? SpanSemantics { get; set; }
 
         /// <summary>
-        /// Uniform confidence threshold; null for per-class thresholds or unscored models
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("confidence_threshold")]
-        public double? ConfidenceThreshold { get; set; }
-
-        /// <summary>
-        /// Effective class-specific thresholds when model-eval recommendations apply
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("per_class_confidence_thresholds")]
-        public global::System.Collections.Generic.Dictionary<string, double>? PerClassConfidenceThresholds { get; set; }
-
-        /// <summary>
-        ///
+        /// Unmerged scored candidates, present when the request asked for them
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("candidates")]
         public global::System.Collections.Generic.IList<global::Roboflow.ActionRecognitionPrediction>? Candidates { get; set; }
@@ -121,15 +120,12 @@ namespace Roboflow
         /// Model identity and available package details for this result.
         /// </param>
         /// <param name="spanSemantics">
+        /// Whether the timeline holds separate instances or one union of ranges per class<br/>
         /// Default Value: instances
         /// </param>
-        /// <param name="confidenceThreshold">
-        /// Uniform confidence threshold; null for per-class thresholds or unscored models
+        /// <param name="candidates">
+        /// Unmerged scored candidates, present when the request asked for them
         /// </param>
-        /// <param name="perClassConfidenceThresholds">
-        /// Effective class-specific thresholds when model-eval recommendations apply
-        /// </param>
-        /// <param name="candidates"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -143,8 +139,6 @@ namespace Roboflow
             double? time,
             global::Roboflow.ResolvedModel? resolvedModel,
             global::Roboflow.ActionRecognitionInferenceResponseSpanSemantics? spanSemantics,
-            double? confidenceThreshold,
-            global::System.Collections.Generic.Dictionary<string, double>? perClassConfidenceThresholds,
             global::System.Collections.Generic.IList<global::Roboflow.ActionRecognitionPrediction>? candidates)
         {
             this.InferenceId = inferenceId;
@@ -156,8 +150,6 @@ namespace Roboflow
             this.FrameCount = frameCount;
             this.WindowsClassified = windowsClassified;
             this.SpanSemantics = spanSemantics;
-            this.ConfidenceThreshold = confidenceThreshold;
-            this.PerClassConfidenceThresholds = perClassConfidenceThresholds;
             this.Candidates = candidates;
         }
 

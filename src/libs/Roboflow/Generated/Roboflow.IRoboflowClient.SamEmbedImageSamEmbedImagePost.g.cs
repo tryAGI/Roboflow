@@ -6,7 +6,7 @@ namespace Roboflow
     {
         /// <summary>
         /// SAM Image Embeddings<br/>
-        /// Run the Meta AI Segmant Anything Model to embed image data.
+        /// Run the Meta AI Segment Anything Model to embed image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -23,7 +23,7 @@ namespace Roboflow
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// SAM Image Embeddings<br/>
-        /// Run the Meta AI Segmant Anything Model to embed image data.
+        /// Run the Meta AI Segment Anything Model to embed image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -40,7 +40,7 @@ namespace Roboflow
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// SAM Image Embeddings<br/>
-        /// Run the Meta AI Segmant Anything Model to embed image data.
+        /// Run the Meta AI Segment Anything Model to embed image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>

@@ -18,7 +18,7 @@ namespace Roboflow
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("points")]
-        public global::System.Collections.Generic.IList<global::Roboflow.PointInput>? Points { get; set; }
+        public global::System.Collections.Generic.IList<global::Roboflow.Point>? Points { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -36,7 +36,7 @@ namespace Roboflow
 #endif
         public Sam2Prompt(
             global::Roboflow.Box? box,
-            global::System.Collections.Generic.IList<global::Roboflow.PointInput>? points)
+            global::System.Collections.Generic.IList<global::Roboflow.Point>? points)
         {
             this.Box = box;
             this.Points = points;

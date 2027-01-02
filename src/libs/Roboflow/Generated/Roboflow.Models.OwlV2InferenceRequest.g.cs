@@ -100,13 +100,6 @@ namespace Roboflow
         public double? Confidence { get; set; }
 
         /// <summary>
-        /// If true, the predictions will be drawn on the original image and returned as a base64 string<br/>
-        /// Default Value: false
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("visualize_predictions")]
-        public bool? VisualizePredictions { get; set; }
-
-        /// <summary>
         /// If true, labels will be rendered on prediction visualizations<br/>
         /// Default Value: false
         /// </summary>
@@ -119,6 +112,13 @@ namespace Roboflow
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("visualization_stroke_width")]
         public int? VisualizationStrokeWidth { get; set; }
+
+        /// <summary>
+        /// If true, the predictions will be drawn on the original image and returned as a base64 string<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("visualize_predictions")]
+        public bool? VisualizePredictions { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -163,10 +163,6 @@ namespace Roboflow
         /// Default confidence threshold for owlvit predictions. Needs to be much higher than you're used to, probably 0.99 - 0.9999<br/>
         /// Default Value: 0.99F
         /// </param>
-        /// <param name="visualizePredictions">
-        /// If true, the predictions will be drawn on the original image and returned as a base64 string<br/>
-        /// Default Value: false
-        /// </param>
         /// <param name="visualizationLabels">
         /// If true, labels will be rendered on prediction visualizations<br/>
         /// Default Value: false
@@ -174,6 +170,10 @@ namespace Roboflow
         /// <param name="visualizationStrokeWidth">
         /// The stroke width used when visualizing predictions<br/>
         /// Default Value: 1
+        /// </param>
+        /// <param name="visualizePredictions">
+        /// If true, the predictions will be drawn on the original image and returned as a base64 string<br/>
+        /// Default Value: false
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -192,9 +192,9 @@ namespace Roboflow
             string? owlv2VersionId,
             string? modelId,
             double? confidence,
-            bool? visualizePredictions,
             bool? visualizationLabels,
-            int? visualizationStrokeWidth)
+            int? visualizationStrokeWidth,
+            bool? visualizePredictions)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.ApiKey = apiKey;
@@ -209,9 +209,9 @@ namespace Roboflow
             this.Image = image;
             this.TrainingData = trainingData ?? throw new global::System.ArgumentNullException(nameof(trainingData));
             this.Confidence = confidence;
-            this.VisualizePredictions = visualizePredictions;
             this.VisualizationLabels = visualizationLabels;
             this.VisualizationStrokeWidth = visualizationStrokeWidth;
+            this.VisualizePredictions = visualizePredictions;
         }
 
         /// <summary>

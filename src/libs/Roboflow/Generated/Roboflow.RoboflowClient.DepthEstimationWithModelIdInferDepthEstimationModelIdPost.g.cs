@@ -51,7 +51,9 @@ namespace Roboflow
         /// Depth Estimation with model ID in path<br/>
         /// Run depth estimation. Model ID is specified in the URL path and can contain slashes.
         /// </summary>
-        /// <param name="modelId"></param>
+        /// <param name="modelId">
+        /// Identifier of the model to run
+        /// </param>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
         /// <param name="request"></param>
@@ -83,7 +85,9 @@ namespace Roboflow
         /// Depth Estimation with model ID in path<br/>
         /// Run depth estimation. Model ID is specified in the URL path and can contain slashes.
         /// </summary>
-        /// <param name="modelId"></param>
+        /// <param name="modelId">
+        /// Identifier of the model to run
+        /// </param>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
         /// <param name="request"></param>
@@ -217,7 +221,7 @@ namespace Roboflow
                     {
                         __response = await HttpClient.SendAsync(
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseContentRead,
+                completionOption: global::Roboflow.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseContentRead),
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                     }
                     catch (global::System.Net.Http.HttpRequestException __exception)
@@ -258,6 +262,26 @@ namespace Roboflow
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::Roboflow.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&
@@ -496,7 +520,9 @@ namespace Roboflow
         /// Depth Estimation with model ID in path<br/>
         /// Run depth estimation. Model ID is specified in the URL path and can contain slashes.
         /// </summary>
-        /// <param name="modelId"></param>
+        /// <param name="modelId">
+        /// Identifier of the model to run
+        /// </param>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
         /// <param name="id"></param>

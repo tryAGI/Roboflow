@@ -6,7 +6,7 @@ namespace Roboflow
     {
         /// <summary>
         /// SAM2 Image Segmentation<br/>
-        /// Run the Meta AI Segment Anything 2 Model to generate segmenations for image data.
+        /// Run the Meta AI Segment Anything 2 Model to generate segmentations for image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -23,7 +23,7 @@ namespace Roboflow
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// SAM2 Image Segmentation<br/>
-        /// Run the Meta AI Segment Anything 2 Model to generate segmenations for image data.
+        /// Run the Meta AI Segment Anything 2 Model to generate segmentations for image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -40,7 +40,7 @@ namespace Roboflow
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// SAM2 Image Segmentation<br/>
-        /// Run the Meta AI Segment Anything 2 Model to generate segmenations for image data.
+        /// Run the Meta AI Segment Anything 2 Model to generate segmentations for image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>

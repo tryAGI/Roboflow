@@ -14,7 +14,7 @@ namespace Roboflow
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Roboflow.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::Roboflow.ActionRecognitionInferenceResponse> InferActionRecognitionInferActionRecognitionPostAsync(
+        global::System.Threading.Tasks.Task<global::Roboflow.AnyOf<global::Roboflow.ActionRecognitionInferenceResponse, global::Roboflow.StubResponse>> InferActionRecognitionInferActionRecognitionPostAsync(
 
             global::Roboflow.ActionRecognitionInferenceRequest request,
             bool? countinference = default,
@@ -31,7 +31,7 @@ namespace Roboflow
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Roboflow.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::Roboflow.AutoSDKHttpResponse<global::Roboflow.ActionRecognitionInferenceResponse>> InferActionRecognitionInferActionRecognitionPostAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::Roboflow.AutoSDKHttpResponse<global::Roboflow.AnyOf<global::Roboflow.ActionRecognitionInferenceResponse, global::Roboflow.StubResponse>>> InferActionRecognitionInferActionRecognitionPostAsResponseAsync(
 
             global::Roboflow.ActionRecognitionInferenceRequest request,
             bool? countinference = default,
@@ -74,7 +74,7 @@ namespace Roboflow
         ///     value (Optional[Any]): Video data corresponding to the video type.
         /// </param>
         /// <param name="confidence">
-        /// Candidate threshold before merging. "best" uses model-eval thresholds, "default" or absent uses the model built-in, or pass a float.
+        /// Confidence threshold for scored spans before merging. Pass a number from 0 to 1, "best" for model-evaluation thresholds, or "default" for the model's built-in threshold.
         /// </param>
         /// <param name="includeCandidates">
         /// Return unmerged scored candidates for threshold evaluation<br/>
@@ -86,7 +86,7 @@ namespace Roboflow
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        global::System.Threading.Tasks.Task<global::Roboflow.ActionRecognitionInferenceResponse> InferActionRecognitionInferActionRecognitionPostAsync(
+        global::System.Threading.Tasks.Task<global::Roboflow.AnyOf<global::Roboflow.ActionRecognitionInferenceResponse, global::Roboflow.StubResponse>> InferActionRecognitionInferActionRecognitionPostAsync(
             string id,
             string modelId,
             global::Roboflow.InferenceRequestVideo video,

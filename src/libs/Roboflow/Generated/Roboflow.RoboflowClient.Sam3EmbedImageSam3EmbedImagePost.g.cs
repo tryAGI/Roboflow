@@ -46,8 +46,8 @@ namespace Roboflow
             ref string content);
 
         /// <summary>
-        /// Seg preview Image Embeddings<br/>
-        /// Run the  Model to embed image data.
+        /// SAM3 Image Embeddings<br/>
+        /// Run the SAM3 interactive model to embed image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -75,8 +75,8 @@ namespace Roboflow
             return __response.Body;
         }
         /// <summary>
-        /// Seg preview Image Embeddings<br/>
-        /// Run the  Model to embed image data.
+        /// SAM3 Image Embeddings<br/>
+        /// Run the SAM3 interactive model to embed image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -208,7 +208,7 @@ namespace Roboflow
                     {
                         __response = await HttpClient.SendAsync(
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseContentRead,
+                completionOption: global::Roboflow.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseContentRead),
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                     }
                     catch (global::System.Net.Http.HttpRequestException __exception)
@@ -249,6 +249,26 @@ namespace Roboflow
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::Roboflow.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&
@@ -484,8 +504,8 @@ namespace Roboflow
             }
         }
         /// <summary>
-        /// Seg preview Image Embeddings<br/>
-        /// Run the  Model to embed image data.
+        /// SAM3 Image Embeddings<br/>
+        /// Run the SAM3 interactive model to embed image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>

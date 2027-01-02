@@ -14,7 +14,7 @@ namespace Roboflow
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Roboflow.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::Roboflow.OCRInferenceResponse> TrocrRetrieveTextOcrTrocrPostAsync(
+        global::System.Threading.Tasks.Task<global::Roboflow.AnyOf<global::Roboflow.OCRInferenceResponse, global::System.Collections.Generic.IList<global::Roboflow.OCRInferenceResponse>>> TrocrRetrieveTextOcrTrocrPostAsync(
 
             global::Roboflow.TrOCRInferenceRequest request,
             bool? countinference = default,
@@ -31,7 +31,7 @@ namespace Roboflow
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Roboflow.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::Roboflow.AutoSDKHttpResponse<global::Roboflow.OCRInferenceResponse>> TrocrRetrieveTextOcrTrocrPostAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::Roboflow.AutoSDKHttpResponse<global::Roboflow.AnyOf<global::Roboflow.OCRInferenceResponse, global::System.Collections.Generic.IList<global::Roboflow.OCRInferenceResponse>>>> TrocrRetrieveTextOcrTrocrPostAsResponseAsync(
 
             global::Roboflow.TrOCRInferenceRequest request,
             bool? countinference = default,
@@ -69,7 +69,7 @@ namespace Roboflow
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        global::System.Threading.Tasks.Task<global::Roboflow.OCRInferenceResponse> TrocrRetrieveTextOcrTrocrPostAsync(
+        global::System.Threading.Tasks.Task<global::Roboflow.AnyOf<global::Roboflow.OCRInferenceResponse, global::System.Collections.Generic.IList<global::Roboflow.OCRInferenceResponse>>> TrocrRetrieveTextOcrTrocrPostAsync(
             string id,
             global::Roboflow.AnyOf<global::System.Collections.Generic.IList<global::Roboflow.InferenceRequestImage>, global::Roboflow.InferenceRequestImage> image,
             bool? countinference = default,

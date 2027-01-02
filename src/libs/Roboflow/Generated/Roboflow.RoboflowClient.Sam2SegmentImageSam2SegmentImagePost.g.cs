@@ -47,7 +47,7 @@ namespace Roboflow
 
         /// <summary>
         /// SAM2 Image Segmentation<br/>
-        /// Run the Meta AI Segment Anything 2 Model to generate segmenations for image data.
+        /// Run the Meta AI Segment Anything 2 Model to generate segmentations for image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -76,7 +76,7 @@ namespace Roboflow
         }
         /// <summary>
         /// SAM2 Image Segmentation<br/>
-        /// Run the Meta AI Segment Anything 2 Model to generate segmenations for image data.
+        /// Run the Meta AI Segment Anything 2 Model to generate segmentations for image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
@@ -208,7 +208,7 @@ namespace Roboflow
                     {
                         __response = await HttpClient.SendAsync(
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseContentRead,
+                completionOption: global::Roboflow.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseContentRead),
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                     }
                     catch (global::System.Net.Http.HttpRequestException __exception)
@@ -249,6 +249,26 @@ namespace Roboflow
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::Roboflow.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&
@@ -485,7 +505,7 @@ namespace Roboflow
         }
         /// <summary>
         /// SAM2 Image Segmentation<br/>
-        /// Run the Meta AI Segment Anything 2 Model to generate segmenations for image data.
+        /// Run the Meta AI Segment Anything 2 Model to generate segmentations for image data.
         /// </summary>
         /// <param name="countinference"></param>
         /// <param name="serviceSecret"></param>
